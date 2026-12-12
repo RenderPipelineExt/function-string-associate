@@ -161,9 +161,9 @@ fn apply_command() {
     let accepted = ffi::ask_form(
         concat!(
             "Function String Associate Settings\n\n",
-            "<~C~omment on function calls/references?:C>\n",
-            "<~T~rack indirect references (vtables)?:C>\n",
-            "<~A~dd summary comments to function starts?:C>>\n",
+            "<~C~omment on function calls and references:C>\n",
+            "<~T~rack indirect references (vtables):C>\n",
+            "<~A~dd summary comments to function starts:C>>\n",
         ),
         &mut [Field::Checkboxes(&mut checkboxes)],
     );
