@@ -1,22 +1,16 @@
-[package]
-name = "binja-function-string-associate"
-version = "0.8.0"
+[workspace]
+resolver = "3"
+members = ["crates/core", "crates/binja", "crates/ida"]
+
+[workspace.package]
 edition = "2024"
 authors = ["render pipeline"]
-description = "A Binary Ninja plugin to associate strings with the functions that reference them by adding comments."
 license = "GPL-3.0-only"
-readme = "README.md"
-keywords = ["binaryninja", "plugin", "reversing", "strings"]
-categories = ["development-tools::binary-utils"]
 
-[lib]
-name = "binja_function_string_associate"
-crate-type = ["cdylib"]
-
-[dependencies]
-binaryninja = { git = "https://github.com/Vector35/binaryninja-api.git", branch = "stable_6.0" }
+[workspace.dependencies]
+function-string-associate-core = { path = "crates/core" }
+parking_lot = "0.13.0"
 tracing = { version = "0.1.44", default-features = false }
-parking_lot = "0.12.5"
 
 [profile.release]
 lto = "thin"

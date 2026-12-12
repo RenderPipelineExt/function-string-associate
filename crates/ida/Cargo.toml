@@ -1,0 +1,22 @@
+[package]
+name = "ida-function-string-associate"
+version = "0.9.0"
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "An IDA Pro plugin to associate strings with the functions that reference them by adding comments."
+readme = "../../README.md"
+keywords = ["ida", "plugin", "reversing", "strings"]
+categories = ["development-tools"]
+
+[lib]
+name = "ida_function_string_associate"
+crate-type = ["cdylib"]
+
+[dependencies]
+function-string-associate-core.workspace = true
+tracing.workspace = true
+tracing-subscriber = { version = "0.3.23", default-features = false, features = ["fmt", "std"] }
+
+[build-dependencies]
+cc = "1.2.62"
